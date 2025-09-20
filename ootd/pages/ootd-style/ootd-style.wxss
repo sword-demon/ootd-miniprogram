@@ -1,0 +1,157 @@
+/* ootd-style.wxss */
+.ootd-page {
+  background: #f9fafb;
+  min-height: 100vh;
+}
+
+.content {
+  padding: 48rpx;
+}
+
+/* 天气卡片 */
+.weather-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  margin-bottom: 48rpx;
+}
+
+.weather-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.weather-label {
+  display: block;
+  font-size: 28rpx;
+  opacity: 0.9;
+  margin-bottom: 8rpx;
+}
+
+.weather-temp {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.weather-icon {
+  font-size: 48rpx;
+}
+
+/* 区块样式 */
+.section {
+  margin-bottom: 48rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1f2937;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+/* 性别选择 */
+.gender-buttons {
+  display: flex;
+  gap: 32rpx;
+}
+
+.gender-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.gender-btn-inactive {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.gender-btn-female-active {
+  background: #fce7f3;
+  color: #db2777;
+}
+
+.gender-btn-male-active {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.gender-icon {
+  font-size: 32rpx;
+}
+
+/* 风格网格 */
+.styles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.style-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  text-align: center;
+  border: 4rpx solid transparent;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.style-card-selected {
+  border-color: #8b5cf6;
+  transform: scale(1.02);
+  box-shadow: 0 8rpx 32rpx rgba(139, 92, 246, 0.15);
+}
+
+.style-icon {
+  display: block;
+  font-size: 40rpx;
+  margin-bottom: 16rpx;
+}
+
+.style-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+/* 生成按钮区域 */
+.generate-section {
+  margin-top: 80rpx;
+}
+
+.generate-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+  color: white;
+  border: none;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  transition: all 0.3s ease;
+  box-shadow: 0 8rpx 32rpx rgba(139, 92, 246, 0.3);
+}
+
+.generate-btn:active {
+  transform: scale(0.98);
+}
+
+.generate-icon {
+  font-size: 36rpx;
+}

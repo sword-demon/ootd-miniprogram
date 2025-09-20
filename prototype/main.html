@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOTD天气穿搭助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .weather-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .ootd-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .forecast-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .tab-indicator {
+            transition: transform 0.3s ease;
+        }
+        .weather-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 状态栏 -->
+    <div class="bg-white px-4 py-2 flex justify-between items-center text-sm">
+        <div class="flex items-center space-x-1">
+            <span class="text-black font-medium">9:41</span>
+        </div>
+        <div class="flex items-center space-x-1">
+            <i class="fas fa-signal text-black"></i>
+            <i class="fas fa-wifi text-black"></i>
+            <i class="fas fa-battery-full text-black"></i>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="flex flex-col h-screen">
+        <!-- 标题栏 -->
+        <div class="bg-white px-6 py-4 shadow-sm">
+            <h1 class="text-2xl font-bold text-gray-800">今日搭配</h1>
+            <p class="text-gray-500 text-sm">天气·穿搭·风格</p>
+        </div>
+
+        <!-- Tab导航 -->
+        <div class="bg-white px-6 py-3 border-b border-gray-100">
+            <div class="flex space-x-8 relative">
+                <button class="tab-btn active-tab text-blue-600 font-semibold pb-2 border-b-2 border-blue-600" data-tab="ootd">
+                    OOTD
+                </button>
+                <button class="tab-btn text-gray-500 font-semibold pb-2" data-tab="profile">
+                    我的
+                </button>
+            </div>
+        </div>
+
+        <!-- OOTD内容 -->
+        <div id="ootd-content" class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+            <!-- 今日天气卡片 -->
+            <div class="weather-card rounded-2xl p-6 text-white card-hover" onclick="openWeatherDetail()">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">今日天气</h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-3xl font-bold">22°C</span>
+                            <div>
+                                <p class="text-sm opacity-90">多云转晴</p>
+                                <p class="text-sm opacity-75">北京·海淀区</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex space-x-4 text-sm">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-eye"></i>
+                                <span>15km</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-tint"></i>
+                                <span>65%</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-wind"></i>
+                                <span>12km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="weather-icon text-4xl">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7日天气预报卡片 -->
+            <div class="forecast-card rounded-2xl p-6 text-white card-hover" onclick="openWeatherDetail()">
+                <h3 class="text-lg font-semibold mb-4">未来7天</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm">今天</span>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-cloud-sun text-yellow-300"></i>
+                            <span class="text-sm">22°/15°</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm">明天</span>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-sun text-yellow-300"></i>
+                            <span class="text-sm">25°/18°</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm">后天</span>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-cloud-rain text-blue-300"></i>
+                            <span class="text-sm">20°/13°</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 text-center">
+                    <span class="text-xs opacity-75">点击查看详情</span>
+                </div>
+            </div>
+
+            <!-- 今日穿搭风格卡片 -->
+            <div class="ootd-card rounded-2xl p-6 text-white card-hover" onclick="openOOTDStyle()">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-lg font-semibold">今日穿搭风格</h3>
+                        <p class="text-sm opacity-90 mt-1">选择你的风格偏好</p>
+                    </div>
+                    <i class="fas fa-tshirt text-2xl"></i>
+                </div>
+                
+                <div class="bg-white bg-opacity-20 rounded-xl p-4 mb-4">
+                    <p class="text-sm mb-2">当前选择：</p>
+                    <p class="font-semibold">韩系简约风</p>
+                </div>
+
+                <button class="bg-white text-pink-500 font-semibold py-3 px-6 rounded-xl w-full transition-all hover:bg-opacity-90">
+                    生成今日OOTD
+                </button>
+            </div>
+        </div>
+
+        <!-- 我的内容 -->
+        <div id="profile-content" class="flex-1 overflow-y-auto px-6 py-6 space-y-4 hidden">
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">小米</h3>
+                        <p class="text-gray-500 text-sm">时尚达人</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-blue-500"></i>
+                            <span class="text-gray-700">城市</span>
+                        </div>
+                        <span class="text-gray-500">北京·海淀区</span>
+                    </div>
+
+                    <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-venus text-pink-500"></i>
+                            <span class="text-gray-700">性别</span>
+                        </div>
+                        <span class="text-gray-500">女生</span>
+                    </div>
+
+                    <div class="py-3">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fas fa-quote-left text-purple-500"></i>
+                            <span class="text-gray-700">个人描述</span>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">喜欢简约时尚的搭配风格，追求舒适与美观的平衡。热爱尝试不同的穿搭组合，让每一天都充满新鲜感。</p>
+                    </div>
+                </div>
+
+                <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold py-3 px-6 rounded-xl w-full mt-6">
+                    编辑资料
+                </button>
+            </div>
+
+            <!-- 设置选项 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">设置</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center py-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-bell text-orange-500"></i>
+                            <span class="text-gray-700">通知设置</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex justify-between items-center py-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-heart text-red-500"></i>
+                            <span class="text-gray-700">我的收藏</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex justify-between items-center py-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-question-circle text-blue-500"></i>
+                            <span class="text-gray-700">帮助与反馈</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航 -->
+        <div class="bg-white border-t border-gray-100 px-6 py-2 pb-8">
+            <div class="flex justify-center">
+                <div class="w-32 h-1 bg-gray-300 rounded-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab切换功能
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const ootdContent = document.getElementById('ootd-content');
+        const profileContent = document.getElementById('profile-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                
+                // 移除所有活动状态
+                tabBtns.forEach(b => {
+                    b.classList.remove('active-tab', 'text-blue-600', 'border-b-2', 'border-blue-600');
+                    b.classList.add('text-gray-500');
+                });
+                
+                // 添加活动状态到当前tab
+                btn.classList.add('active-tab', 'text-blue-600', 'border-b-2', 'border-blue-600');
+                btn.classList.remove('text-gray-500');
+
+                // 切换内容
+                if (tab === 'ootd') {
+                    ootdContent.classList.remove('hidden');
+                    profileContent.classList.add('hidden');
+                } else {
+                    ootdContent.classList.add('hidden');
+                    profileContent.classList.remove('hidden');
+                }
+            });
+        });
+
+        // 页面跳转函数
+        function openWeatherDetail() {
+            window.parent.postMessage({type: 'navigate', page: 'weather'}, '*');
+        }
+
+        function openOOTDStyle() {
+            window.parent.postMessage({type: 'navigate', page: 'ootd'}, '*');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOTD天气穿搭助手 - 原型设计</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .phone-frame {
+            width: 414px;
+            height: 896px;
+            background: #000;
+            border-radius: 39px;
+            padding: 3px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 36px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 36px;
+        }
+        .demo-section {
+            margin-bottom: 3rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto py-8 px-4">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">OOTD天气穿搭助手</h1>
+            <p class="text-xl text-gray-600 mb-2">高保真原型设计稿</p>
+            <p class="text-gray-500">iPhone 16 Pro Max 尺寸 (414x896)</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <!-- 主界面 -->
+            <div class="demo-section">
+                <h3 class="text-xl font-semibold text-center mb-4 text-gray-700">主界面 - OOTD Tab</h3>
+                <div class="phone-frame mx-auto">
+                    <div class="phone-screen">
+                        <iframe src="main.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 天气详情 -->
+            <div class="demo-section">
+                <h3 class="text-xl font-semibold text-center mb-4 text-gray-700">天气详情页面</h3>
+                <div class="phone-frame mx-auto">
+                    <div class="phone-screen">
+                        <iframe src="weather.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OOTD生成 -->
+            <div class="demo-section">
+                <h3 class="text-xl font-semibold text-center mb-4 text-gray-700">OOTD穿搭生成</h3>
+                <div class="phone-frame mx-auto">
+                    <div class="phone-screen">
+                        <iframe src="ootd.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 个人设置 -->
+            <div class="demo-section">
+                <h3 class="text-xl font-semibold text-center mb-4 text-gray-700">个人设置页面</h3>
+                <div class="phone-frame mx-auto">
+                    <div class="phone-screen">
+                        <iframe src="profile.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 首次引导 -->
+            <div class="demo-section">
+                <h3 class="text-xl font-semibold text-center mb-4 text-gray-700">首次引导页面</h3>
+                <div class="phone-frame mx-auto">
+                    <div class="phone-screen">
+                        <iframe src="onboard.html" class="iframe-container"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

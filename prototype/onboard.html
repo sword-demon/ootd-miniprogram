@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢迎使用OOTD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .welcome-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .step-card {
+            transition: all 0.3s ease;
+            min-height: 500px;
+        }
+        .step-indicator {
+            transition: all 0.3s ease;
+        }
+        .step-indicator.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+        .city-item {
+            transition: all 0.2s ease;
+        }
+        .city-item:active {
+            transform: scale(0.95);
+        }
+        .next-btn {
+            transition: all 0.3s ease;
+        }
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 状态栏 -->
+    <div class="bg-white px-4 py-2 flex justify-between items-center text-sm">
+        <div class="flex items-center space-x-1">
+            <span class="text-black font-medium">9:41</span>
+        </div>
+        <div class="flex items-center space-x-1">
+            <i class="fas fa-signal text-black"></i>
+            <i class="fas fa-wifi text-black"></i>
+            <i class="fas fa-battery-full text-black"></i>
+        </div>
+    </div>
+
+    <!-- 引导步骤指示器 -->
+    <div class="flex justify-center py-6">
+        <div class="flex space-x-2">
+            <div class="step-indicator w-8 h-2 rounded-full bg-gray-300 active"></div>
+            <div class="step-indicator w-8 h-2 rounded-full bg-gray-300"></div>
+            <div class="step-indicator w-8 h-2 rounded-full bg-gray-300"></div>
+            <div class="step-indicator w-8 h-2 rounded-full bg-gray-300"></div>
+        </div>
+    </div>
+
+    <!-- 引导内容容器 -->
+    <div class="px-6 pb-6">
+        <!-- 步骤1: 欢迎页面 -->
+        <div id="step1" class="step-card fade-in">
+            <div class="welcome-bg text-white rounded-3xl p-8 text-center">
+                <div class="mb-8">
+                    <i class="fas fa-cloud-sun text-6xl mb-4 opacity-90"></i>
+                    <h1 class="text-3xl font-bold mb-2">欢迎使用</h1>
+                    <h2 class="text-2xl font-light">OOTD天气穿搭助手</h2>
+                </div>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center space-x-3 text-left">
+                        <i class="fas fa-check-circle text-green-300 text-xl"></i>
+                        <span>智能天气预报</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-left">
+                        <i class="fas fa-check-circle text-green-300 text-xl"></i>
+                        <span>个性化穿搭建议</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-left">
+                        <i class="fas fa-check-circle text-green-300 text-xl"></i>
+                        <span>AI风格推荐</span>
+                    </div>
+                </div>
+                
+                <p class="text-sm opacity-90 mb-8">让我们先了解一下你的基本信息，为你提供最贴心的穿搭建议</p>
+            </div>
+        </div>
+
+        <!-- 步骤2: 城市选择 -->
+        <div id="step2" class="step-card hidden">
+            <div class="bg-white rounded-3xl p-8 shadow-sm">
+                <div class="text-center mb-8">
+                    <i class="fas fa-map-marker-alt text-blue-500 text-4xl mb-4"></i>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">选择你的城市</h2>
+                    <p class="text-gray-600">我们需要知道你的位置来提供准确的天气信息</p>
+                </div>
+
+                <div class="city-grid">
+                    <div class="city-item bg-gray-50 hover:bg-blue-50 p-4 rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-200" data-city="北京·海淀区">
+                        <div class="text-center">
+                            <i class="fas fa-building text-blue-500 text-xl mb-2"></i>
+                            <p class="font-medium text-gray-800">北京</p>
+                            <p class="text-xs text-gray-500">海淀区</p>
+                        </div>
+                    </div>
+                    <div class="city-item bg-gray-50 hover:bg-blue-50 p-4 rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-200" data-city="上海·浦东新区">
+                        <div class="text-center">
+                            <i class="fas fa-city text-blue-500 text-xl mb-2"></i>
+                            <p class="font-medium text-gray-800">上海</p>
+                            <p class="text-xs text-gray-500">浦东新区</p>
+                        </div>
+                    </div>
+                    <div class="city-item bg-gray-50 hover:bg-blue-50 p-4 rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-200" data-city="广州·天河区">
+                        <div class="text-center">
+                            <i class="fas fa-sun text-blue-500 text-xl mb-2"></i>
+                            <p class="font-medium text-gray-800">广州</p>
+                            <p class="text-xs text-gray-500">天河区</p>
+                        </div>
+                    </div>
+                    <div class="city-item bg-gray-50 hover:bg-blue-50 p-4 rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-200" data-city="深圳·南山区">
+                        <div class="text-center">
+                            <i class="fas fa-tree text-blue-500 text-xl mb-2"></i>
+                            <p class="font-medium text-gray-800">深圳</p>
+                            <p class="text-xs text-gray-500">南山区</p>
+                        </div>
+                    </div>
+                    <div class="city-item bg-gray-50 hover:bg-blue-50 p-4 rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-200" data-city="杭州·西湖区">
+                        <div class="text-center">
+                            <i class="fas fa-water text-blue-500 text-xl mb-2"></i>
+                            <p class="font-medium text-gray-800">杭州</p>
+                            <p class="text-xs text-gray-500">西湖区</p>
+                        </div>
+                    </div>
+                    <div class="city-item bg-gray-50 hover:bg-blue-50 p-4 rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-200" data-city="成都·武侯区">
+                        <div class="text-center">
+                            <i class="fas fa-mountain text-blue-500 text-xl mb-2"></i>
+                            <p class="font-medium text-gray-800">成都</p>
+                            <p class="text-xs text-gray-500">武侯区</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <p class="text-sm text-gray-500">暂时没有看到你的城市？</p>
+                    <button class="text-blue-500 text-sm font-medium mt-1">手动输入城市</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 步骤3: 性别选择 -->
+        <div id="step3" class="step-card hidden">
+            <div class="bg-white rounded-3xl p-8 shadow-sm">
+                <div class="text-center mb-8">
+                    <i class="fas fa-user text-purple-500 text-4xl mb-4"></i>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">选择你的性别</h2>
+                    <p class="text-gray-600">这将帮助我们为你推荐更合适的穿搭风格</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="gender-option bg-gray-50 hover:bg-pink-50 p-6 rounded-2xl cursor-pointer border-2 border-transparent hover:border-pink-200 transition-all" data-gender="女生">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-venus text-pink-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-semibold text-gray-800">女生</p>
+                                <p class="text-sm text-gray-500">推荐甜酷风、温柔风、韩系简约风等</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gender-option bg-gray-50 hover:bg-blue-50 p-6 rounded-2xl cursor-pointer border-2 border-transparent hover:border-blue-200 transition-all" data-gender="男生">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-mars text-blue-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-semibold text-gray-800">男生</p>
+                                <p class="text-sm text-gray-500">推荐运动休闲风、商务精英风、日系潮流风等</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 步骤4: 个人描述 -->
+        <div id="step4" class="step-card hidden">
+            <div class="bg-white rounded-3xl p-8 shadow-sm">
+                <div class="text-center mb-8">
+                    <i class="fas fa-edit text-green-500 text-4xl mb-4"></i>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">个人描述</h2>
+                    <p class="text-gray-600">告诉我们你的穿搭喜好，让AI更懂你</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">分享你的穿搭风格和喜好</label>
+                        <textarea id="personalDesc" class="w-full h-32 p-4 border border-gray-200 rounded-xl resize-none focus:outline-none focus:border-blue-500 text-gray-700" placeholder="例如：喜欢简约时尚的搭配风格，追求舒适与美观的平衡。热爱尝试不同的穿搭组合..."></textarea>
+                        <p class="text-xs text-gray-400 mt-2">这将帮助AI为你生成更个性化的穿搭建议</p>
+                    </div>
+
+                    <div class="bg-blue-50 p-4 rounded-xl">
+                        <h3 class="font-medium text-gray-800 mb-2">快速选择风格标签：</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="style-tag px-3 py-1 bg-white border border-gray-200 rounded-full text-sm text-gray-600 hover:border-blue-300 hover:text-blue-600 transition-all" data-tag="简约风格">简约风格</button>
+                            <button class="style-tag px-3 py-1 bg-white border border-gray-200 rounded-full text-sm text-gray-600 hover:border-blue-300 hover:text-blue-600 transition-all" data-tag="时尚潮流">时尚潮流</button>
+                            <button class="style-tag px-3 py-1 bg-white border border-gray-200 rounded-full text-sm text-gray-600 hover:border-blue-300 hover:text-blue-600 transition-all" data-tag="舒适休闲">舒适休闲</button>
+                            <button class="style-tag px-3 py-1 bg-white border border-gray-200 rounded-full text-sm text-gray-600 hover:border-blue-300 hover:text-blue-600 transition-all" data-tag="优雅知性">优雅知性</button>
+                            <button class="style-tag px-3 py-1 bg-white border border-gray-200 rounded-full text-sm text-gray-600 hover:border-blue-300 hover:text-blue-600 transition-all" data-tag="活力运动">活力运动</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部操作按钮 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-6 pb-8">
+        <div class="flex space-x-4">
+            <button id="prevBtn" class="flex-1 bg-gray-100 text-gray-700 font-semibold py-4 rounded-2xl transition-all hidden" onclick="prevStep()">
+                <i class="fas fa-arrow-left mr-2"></i>上一步
+            </button>
+            <button id="nextBtn" class="next-btn flex-1 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold py-4 rounded-2xl disabled:opacity-50" onclick="nextStep()">
+                开始体验
+                <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let selectedCity = '';
+        let selectedGender = '';
+        const maxSteps = 4;
+
+        // 更新步骤指示器
+        function updateStepIndicator() {
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                if (index < currentStep) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        // 更新按钮状态
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (currentStep === 1) {
+                prevBtn.classList.add('hidden');
+                nextBtn.classList.remove('hidden');
+                nextBtn.textContent = '开始体验';
+                nextBtn.innerHTML = '开始体验 <i class="fas fa-arrow-right ml-2"></i>';
+            } else if (currentStep === maxSteps) {
+                prevBtn.classList.remove('hidden');
+                nextBtn.innerHTML = '完成设置 <i class="fas fa-check ml-2"></i>';
+            } else {
+                prevBtn.classList.remove('hidden');
+                nextBtn.innerHTML = '下一步 <i class="fas fa-arrow-right ml-2"></i>';
+            }
+
+            // 检查是否可以进入下一步
+            let canProceed = true;
+            if (currentStep === 2 && !selectedCity) canProceed = false;
+            if (currentStep === 3 && !selectedGender) canProceed = false;
+            
+            nextBtn.disabled = !canProceed;
+        }
+
+        // 显示指定步骤
+        function showStep(step) {
+            document.querySelectorAll('.step-card').forEach(card => {
+                card.classList.add('hidden');
+                card.classList.remove('fade-in');
+            });
+            
+            const targetStep = document.getElementById(`step${step}`);
+            targetStep.classList.remove('hidden');
+            setTimeout(() => {
+                targetStep.classList.add('fade-in');
+            }, 50);
+            
+            updateStepIndicator();
+            updateButtons();
+        }
+
+        // 下一步
+        function nextStep() {
+            if (currentStep < maxSteps) {
+                currentStep++;
+                showStep(currentStep);
+            } else {
+                // 完成引导，跳转到主页面
+                completeOnboarding();
+            }
+        }
+
+        // 上一步
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        // 完成引导流程
+        function completeOnboarding() {
+            const userInfo = {
+                city: selectedCity,
+                gender: selectedGender,
+                description: document.getElementById('personalDesc')?.value || ''
+            };
+            
+            // 保存用户信息到本地存储
+            localStorage.setItem('ootd_user_info', JSON.stringify(userInfo));
+            
+            // 显示完成动画
+            document.body.innerHTML = `
+                <div class="fixed inset-0 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="mb-6">
+                            <i class="fas fa-check-circle text-6xl text-green-300 mb-4"></i>
+                            <h2 class="text-2xl font-bold mb-2">设置完成！</h2>
+                            <p class="text-lg opacity-90">正在为你准备个性化体验...</p>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 3秒后跳转到主页面
+            setTimeout(() => {
+                window.parent.postMessage({type: 'onboarding_complete'}, '*');
+            }, 3000);
+        }
+
+        // 城市选择
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.city-item')) {
+                const cityItem = e.target.closest('.city-item');
+                
+                // 移除所有选中状态
+                document.querySelectorAll('.city-item').forEach(item => {
+                    item.classList.remove('border-blue-500', 'bg-blue-50');
+                    item.classList.add('border-transparent', 'bg-gray-50');
+                });
+                
+                // 添加选中状态
+                cityItem.classList.add('border-blue-500', 'bg-blue-50');
+                cityItem.classList.remove('border-transparent', 'bg-gray-50');
+                
+                selectedCity = cityItem.dataset.city;
+                updateButtons();
+            }
+            
+            if (e.target.closest('.gender-option')) {
+                const genderOption = e.target.closest('.gender-option');
+                
+                // 移除所有选中状态
+                document.querySelectorAll('.gender-option').forEach(option => {
+                    option.classList.remove('border-pink-500', 'bg-pink-50', 'border-blue-500', 'bg-blue-50');
+                    option.classList.add('border-transparent', 'bg-gray-50');
+                });
+                
+                selectedGender = genderOption.dataset.gender;
+                
+                // 添加选中状态
+                if (selectedGender === '女生') {
+                    genderOption.classList.add('border-pink-500', 'bg-pink-50');
+                } else {
+                    genderOption.classList.add('border-blue-500', 'bg-blue-50');
+                }
+                genderOption.classList.remove('border-transparent', 'bg-gray-50');
+                
+                updateButtons();
+            }
+
+            if (e.target.closest('.style-tag')) {
+                const tag = e.target.closest('.style-tag');
+                const tagText = tag.dataset.tag;
+                const textarea = document.getElementById('personalDesc');
+                
+                // 切换标签选中状态
+                tag.classList.toggle('border-blue-500');
+                tag.classList.toggle('text-blue-600');
+                tag.classList.toggle('bg-blue-50');
+                
+                // 更新描述文本
+                let currentDesc = textarea.value;
+                if (tag.classList.contains('border-blue-500')) {
+                    if (!currentDesc.includes(tagText)) {
+                        currentDesc += (currentDesc ? '，' : '') + tagText;
+                    }
+                } else {
+                    currentDesc = currentDesc.replace(new RegExp(tagText + '[，、]?', 'g'), '');
+                }
+                textarea.value = currentDesc.replace(/^[，、\s]+|[，、\s]+$/g, '');
+            }
+        });
+
+        // 初始化
+        updateButtons();
+    </script>
+</body>
+</html>

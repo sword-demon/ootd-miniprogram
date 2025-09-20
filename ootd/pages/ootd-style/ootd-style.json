@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "今日穿搭风格",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f9fafb",
+  "usingComponents": {
+    "ootd-popup": "../../components/ootd-popup/ootd-popup"
+  }
+}

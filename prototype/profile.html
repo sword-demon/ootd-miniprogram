@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人设置</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .edit-overlay {
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+        .edit-content {
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .setting-item {
+            transition: all 0.2s ease;
+        }
+        .setting-item:active {
+            transform: scale(0.98);
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 状态栏 -->
+    <div class="bg-white px-4 py-2 flex justify-between items-center text-sm">
+        <div class="flex items-center space-x-1">
+            <span class="text-black font-medium">9:41</span>
+        </div>
+        <div class="flex items-center space-x-1">
+            <i class="fas fa-signal text-black"></i>
+            <i class="fas fa-wifi text-black"></i>
+            <i class="fas fa-battery-full text-black"></i>
+        </div>
+    </div>
+
+    <!-- 用户信息头部 -->
+    <div class="profile-header text-white px-6 py-8">
+        <div class="text-center">
+            <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-user text-white text-2xl"></i>
+            </div>
+            <h2 class="text-xl font-semibold mb-1">小米</h2>
+            <p class="text-sm opacity-90">时尚达人 · 北京</p>
+        </div>
+    </div>
+
+    <!-- 主要设置选项 -->
+    <div class="px-6 py-6 space-y-4">
+        <!-- 基本信息 -->
+        <div class="bg-white rounded-2xl shadow-sm">
+            <div class="p-4 border-b border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800">基本信息</h3>
+            </div>
+            
+            <div class="setting-item flex justify-between items-center p-4 cursor-pointer" onclick="editCity()">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-map-marker-alt text-blue-500 w-5"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">城市</p>
+                        <p class="text-sm text-gray-500">选择你所在的城市</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-gray-600">北京·海淀区</span>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+            </div>
+
+            <div class="setting-item flex justify-between items-center p-4 cursor-pointer border-t border-gray-100" onclick="editGender()">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-venus text-pink-500 w-5"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">性别</p>
+                        <p class="text-sm text-gray-500">用于推荐合适的穿搭风格</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-gray-600">女生</span>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+            </div>
+
+            <div class="setting-item flex justify-between items-center p-4 cursor-pointer border-t border-gray-100" onclick="editDescription()">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-quote-left text-purple-500 w-5"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">个人描述</p>
+                        <p class="text-sm text-gray-500">分享你的穿搭喜好</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 偏好设置 -->
+        <div class="bg-white rounded-2xl shadow-sm">
+            <div class="p-4 border-b border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800">偏好设置</h3>
+            </div>
+            
+            <div class="setting-item flex justify-between items-center p-4 cursor-pointer">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-bell text-orange-500 w-5"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">每日推送</p>
+                        <p class="text-sm text-gray-500">接收天气和穿搭建议</p>
+                    </div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" checked class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                </label>
+            </div>
+
+            <div class="setting-item flex justify-between items-center p-4 cursor-pointer border-t border-gray-100">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-eye text-green-500 w-5"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">隐私模式</p>
+                        <p class="text-sm text-gray-500">保护个人信息</p>
+                    </div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                </label>
+            </div>
+        </div>
+
+        <!-- 其他功能 -->
+        <div class="bg-white rounded-2xl shadow-sm">
+            <div class="p-4 border-b border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-800">其他</h3>
+            </div>
+            
+            <div class="setting-item flex justify-between items-center p-4 cursor-pointer">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-heart text-red-500 w-5"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">我的收藏</p>
+                        <p class="text-sm text-gray-500">查看收藏的穿搭</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs bg-red-500 text-white px-2 py-1 rounded-full">12</span>
+                    <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+            </div>
+
+            <div class="setting-item flex justify-between items-center p-4 cursor-pointer border-t border-gray-100">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-share-alt text-blue-500 w-5"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">分享应用</p>
+                        <p class="text-sm text-gray-500">推荐给朋友</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+            </div>
+
+            <div class="setting-item flex justify-between items-center p-4 cursor-pointer border-t border-gray-100">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-question-circle text-indigo-500 w-5"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">帮助与反馈</p>
+                        <p class="text-sm text-gray-500">使用指南和问题反馈</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+            </div>
+
+            <div class="setting-item flex justify-between items-center p-4 cursor-pointer border-t border-gray-100">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-info-circle text-gray-500 w-5"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">关于我们</p>
+                        <p class="text-sm text-gray-500">版本 1.0.0</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 城市选择弹窗 -->
+    <div id="cityModal" class="edit-overlay fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="edit-content bg-white rounded-t-3xl absolute bottom-0 left-0 right-0 max-h-[70vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-800">选择城市</h3>
+                    <button onclick="closeModal('cityModal')" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="city-option p-3 rounded-xl border-2 border-blue-500 bg-blue-50 cursor-pointer" data-city="北京·海淀区">
+                        <p class="font-medium text-gray-800">北京·海淀区</p>
+                    </div>
+                    <div class="city-option p-3 rounded-xl border border-gray-200 hover:border-blue-300 cursor-pointer" data-city="上海·浦东新区">
+                        <p class="font-medium text-gray-800">上海·浦东新区</p>
+                    </div>
+                    <div class="city-option p-3 rounded-xl border border-gray-200 hover:border-blue-300 cursor-pointer" data-city="广州·天河区">
+                        <p class="font-medium text-gray-800">广州·天河区</p>
+                    </div>
+                    <div class="city-option p-3 rounded-xl border border-gray-200 hover:border-blue-300 cursor-pointer" data-city="深圳·南山区">
+                        <p class="font-medium text-gray-800">深圳·南山区</p>
+                    </div>
+                    <div class="city-option p-3 rounded-xl border border-gray-200 hover:border-blue-300 cursor-pointer" data-city="杭州·西湖区">
+                        <p class="font-medium text-gray-800">杭州·西湖区</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 性别选择弹窗 -->
+    <div id="genderModal" class="edit-overlay fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="edit-content bg-white rounded-t-3xl absolute bottom-0 left-0 right-0">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-800">选择性别</h3>
+                    <button onclick="closeModal('genderModal')" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="gender-option p-4 rounded-xl border-2 border-pink-500 bg-pink-50 cursor-pointer flex items-center space-x-3" data-gender="女生">
+                        <i class="fas fa-venus text-pink-500 text-xl"></i>
+                        <p class="font-medium text-gray-800">女生</p>
+                    </div>
+                    <div class="gender-option p-4 rounded-xl border border-gray-200 hover:border-blue-300 cursor-pointer flex items-center space-x-3" data-gender="男生">
+                        <i class="fas fa-mars text-blue-500 text-xl"></i>
+                        <p class="font-medium text-gray-800">男生</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人描述编辑弹窗 -->
+    <div id="descModal" class="edit-overlay fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="edit-content bg-white rounded-t-3xl absolute bottom-0 left-0 right-0">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-800">编辑个人描述</h3>
+                    <button onclick="closeModal('descModal')" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <textarea id="descTextarea" class="w-full h-32 p-4 border border-gray-200 rounded-xl resize-none focus:outline-none focus:border-blue-500" placeholder="分享你的穿搭喜好和个性...">喜欢简约时尚的搭配风格，追求舒适与美观的平衡。热爱尝试不同的穿搭组合，让每一天都充满新鲜感。</textarea>
+                
+                <div class="flex space-x-3 mt-6">
+                    <button onclick="closeModal('descModal')" class="flex-1 bg-gray-100 text-gray-700 font-semibold py-3 rounded-xl">
+                        取消
+                    </button>
+                    <button onclick="saveDescription()" class="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold py-3 rounded-xl">
+                        保存
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航区域 -->
+    <div class="bg-white border-t border-gray-100 px-6 py-2 pb-8">
+        <div class="flex justify-center">
+            <div class="w-32 h-1 bg-gray-300 rounded-full"></div>
+        </div>
+    </div>
+
+    <script>
+        function editCity() {
+            document.getElementById('cityModal').classList.remove('hidden');
+        }
+
+        function editGender() {
+            document.getElementById('genderModal').classList.remove('hidden');
+        }
+
+        function editDescription() {
+            document.getElementById('descModal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function saveDescription() {
+            const desc = document.getElementById('descTextarea').value;
+            // 这里可以保存描述
+            closeModal('descModal');
+        }
+
+        // 城市选择
+        document.querySelectorAll('.city-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.city-option').forEach(opt => {
+                    opt.classList.remove('border-blue-500', 'bg-blue-50');
+                    opt.classList.add('border-gray-200');
+                });
+                option.classList.add('border-blue-500', 'bg-blue-50');
+                option.classList.remove('border-gray-200');
+                
+                // 更新显示的城市
+                const cityText = option.dataset.city;
+                document.querySelector('[onclick="editCity()"] .text-gray-600').textContent = cityText;
+                
+                setTimeout(() => {
+                    closeModal('cityModal');
+                }, 300);
+            });
+        });
+
+        // 性别选择
+        document.querySelectorAll('.gender-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.gender-option').forEach(opt => {
+                    opt.classList.remove('border-pink-500', 'bg-pink-50', 'border-blue-500', 'bg-blue-50');
+                    opt.classList.add('border-gray-200');
+                });
+                
+                const gender = option.dataset.gender;
+                if (gender === '女生') {
+                    option.classList.add('border-pink-500', 'bg-pink-50');
+                } else {
+                    option.classList.add('border-blue-500', 'bg-blue-50');
+                }
+                option.classList.remove('border-gray-200');
+                
+                // 更新显示的性别
+                document.querySelector('[onclick="editGender()"] .text-gray-600').textContent = gender;
+                
+                setTimeout(() => {
+                    closeModal('genderModal');
+                }, 300);
+            });
+        });
+
+        // 点击弹窗外部关闭
+        document.querySelectorAll('.edit-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) {
+                    closeModal(overlay.id);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天气详情</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .weather-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .weather-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .hour-item {
+            scroll-snap-align: start;
+        }
+        .hourly-scroll {
+            scroll-snap-type: x mandatory;
+        }
+        .day-item {
+            transition: transform 0.2s ease;
+        }
+        .day-item:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 状态栏 -->
+    <div class="bg-white px-4 py-2 flex justify-between items-center text-sm">
+        <div class="flex items-center space-x-1">
+            <span class="text-black font-medium">9:41</span>
+        </div>
+        <div class="flex items-center space-x-1">
+            <i class="fas fa-signal text-black"></i>
+            <i class="fas fa-wifi text-black"></i>
+            <i class="fas fa-battery-full text-black"></i>
+        </div>
+    </div>
+
+    <!-- 顶部导航 -->
+    <div class="bg-white px-4 py-3 flex items-center shadow-sm">
+        <button onclick="goBack()" class="mr-4">
+            <i class="fas fa-arrow-left text-gray-600 text-lg"></i>
+        </button>
+        <h1 class="text-lg font-semibold text-gray-800">天气详情</h1>
+    </div>
+
+    <!-- 主要天气信息 -->
+    <div class="weather-bg text-white px-6 py-8">
+        <div class="text-center">
+            <div class="weather-icon text-6xl mb-4">
+                <i class="fas fa-cloud-sun"></i>
+            </div>
+            <h2 class="text-4xl font-light mb-2">22°C</h2>
+            <p class="text-xl opacity-90 mb-1">多云转晴</p>
+            <p class="text-sm opacity-75 mb-6">北京·海淀区</p>
+            
+            <div class="flex justify-center space-x-8">
+                <div class="text-center">
+                    <i class="fas fa-thermometer-half mb-1"></i>
+                    <p class="text-xs opacity-75">体感温度</p>
+                    <p class="text-sm font-semibold">24°C</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-eye mb-1"></i>
+                    <p class="text-xs opacity-75">能见度</p>
+                    <p class="text-sm font-semibold">15km</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-tint mb-1"></i>
+                    <p class="text-xs opacity-75">湿度</p>
+                    <p class="text-sm font-semibold">65%</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-wind mb-1"></i>
+                    <p class="text-xs opacity-75">风速</p>
+                    <p class="text-sm font-semibold">12km/h</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 24小时预报 -->
+    <div class="bg-white mx-4 -mt-4 rounded-t-2xl p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">24小时预报</h3>
+        <div class="hourly-scroll flex space-x-4 overflow-x-auto pb-2">
+            <div class="hour-item flex-shrink-0 text-center">
+                <p class="text-sm text-gray-500 mb-2">现在</p>
+                <i class="fas fa-cloud-sun text-blue-500 text-lg mb-2"></i>
+                <p class="text-sm font-semibold">22°</p>
+            </div>
+            <div class="hour-item flex-shrink-0 text-center">
+                <p class="text-sm text-gray-500 mb-2">14:00</p>
+                <i class="fas fa-sun text-yellow-500 text-lg mb-2"></i>
+                <p class="text-sm font-semibold">24°</p>
+            </div>
+            <div class="hour-item flex-shrink-0 text-center">
+                <p class="text-sm text-gray-500 mb-2">15:00</p>
+                <i class="fas fa-sun text-yellow-500 text-lg mb-2"></i>
+                <p class="text-sm font-semibold">25°</p>
+            </div>
+            <div class="hour-item flex-shrink-0 text-center">
+                <p class="text-sm text-gray-500 mb-2">16:00</p>
+                <i class="fas fa-cloud-sun text-blue-500 text-lg mb-2"></i>
+                <p class="text-sm font-semibold">24°</p>
+            </div>
+            <div class="hour-item flex-shrink-0 text-center">
+                <p class="text-sm text-gray-500 mb-2">17:00</p>
+                <i class="fas fa-cloud text-gray-500 text-lg mb-2"></i>
+                <p class="text-sm font-semibold">22°</p>
+            </div>
+            <div class="hour-item flex-shrink-0 text-center">
+                <p class="text-sm text-gray-500 mb-2">18:00</p>
+                <i class="fas fa-cloud text-gray-500 text-lg mb-2"></i>
+                <p class="text-sm font-semibold">20°</p>
+            </div>
+            <div class="hour-item flex-shrink-0 text-center">
+                <p class="text-sm text-gray-500 mb-2">19:00</p>
+                <i class="fas fa-cloud text-gray-500 text-lg mb-2"></i>
+                <p class="text-sm font-semibold">18°</p>
+            </div>
+            <div class="hour-item flex-shrink-0 text-center">
+                <p class="text-sm text-gray-500 mb-2">20:00</p>
+                <i class="fas fa-moon text-blue-800 text-lg mb-2"></i>
+                <p class="text-sm font-semibold">16°</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7日预报 -->
+    <div class="bg-white mx-4 mt-4 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">7日预报</h3>
+        <div class="space-y-3">
+            <div class="day-item flex items-center justify-between py-2">
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-800 w-12">今天</span>
+                    <i class="fas fa-cloud-sun text-blue-500 text-lg"></i>
+                    <span class="text-sm text-gray-600">多云转晴</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">15°</span>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-400 to-orange-400 rounded"></div>
+                    <span class="text-sm font-semibold">22°</span>
+                </div>
+            </div>
+            
+            <div class="day-item flex items-center justify-between py-2">
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-800 w-12">明天</span>
+                    <i class="fas fa-sun text-yellow-500 text-lg"></i>
+                    <span class="text-sm text-gray-600">晴</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">18°</span>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-400 to-orange-400 rounded"></div>
+                    <span class="text-sm font-semibold">25°</span>
+                </div>
+            </div>
+
+            <div class="day-item flex items-center justify-between py-2">
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-800 w-12">后天</span>
+                    <i class="fas fa-cloud-rain text-blue-600 text-lg"></i>
+                    <span class="text-sm text-gray-600">小雨</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">13°</span>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-blue-300 rounded"></div>
+                    <span class="text-sm font-semibold">20°</span>
+                </div>
+            </div>
+
+            <div class="day-item flex items-center justify-between py-2">
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-800 w-12">周四</span>
+                    <i class="fas fa-cloud text-gray-500 text-lg"></i>
+                    <span class="text-sm text-gray-600">多云</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">16°</span>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-400 to-orange-300 rounded"></div>
+                    <span class="text-sm font-semibold">23°</span>
+                </div>
+            </div>
+
+            <div class="day-item flex items-center justify-between py-2">
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-800 w-12">周五</span>
+                    <i class="fas fa-sun text-yellow-500 text-lg"></i>
+                    <span class="text-sm text-gray-600">晴</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">19°</span>
+                    <div class="w-16 h-1 bg-gradient-to-r from-orange-400 to-red-400 rounded"></div>
+                    <span class="text-sm font-semibold">27°</span>
+                </div>
+            </div>
+
+            <div class="day-item flex items-center justify-between py-2">
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-800 w-12">周六</span>
+                    <i class="fas fa-cloud-sun text-blue-500 text-lg"></i>
+                    <span class="text-sm text-gray-600">多云</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">17°</span>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-400 to-orange-400 rounded"></div>
+                    <span class="text-sm font-semibold">24°</span>
+                </div>
+            </div>
+
+            <div class="day-item flex items-center justify-between py-2">
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-800 w-12">周日</span>
+                    <i class="fas fa-cloud-rain text-blue-600 text-lg"></i>
+                    <span class="text-sm text-gray-600">阵雨</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">14°</span>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-blue-300 rounded"></div>
+                    <span class="text-sm font-semibold">21°</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 生活指数 -->
+    <div class="bg-white mx-4 mt-4 rounded-2xl p-6 shadow-sm mb-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">生活指数</h3>
+        <div class="grid grid-cols-2 gap-4">
+            <div class="text-center p-4 bg-blue-50 rounded-xl">
+                <i class="fas fa-tshirt text-blue-500 text-xl mb-2"></i>
+                <p class="text-sm font-medium text-gray-800">穿衣指数</p>
+                <p class="text-xs text-blue-600 mt-1">适宜</p>
+                <p class="text-xs text-gray-500 mt-1">薄外套</p>
+            </div>
+            <div class="text-center p-4 bg-green-50 rounded-xl">
+                <i class="fas fa-running text-green-500 text-xl mb-2"></i>
+                <p class="text-sm font-medium text-gray-800">运动指数</p>
+                <p class="text-xs text-green-600 mt-1">良好</p>
+                <p class="text-xs text-gray-500 mt-1">适宜运动</p>
+            </div>
+            <div class="text-center p-4 bg-yellow-50 rounded-xl">
+                <i class="fas fa-umbrella text-yellow-500 text-xl mb-2"></i>
+                <p class="text-sm font-medium text-gray-800">雨伞指数</p>
+                <p class="text-xs text-yellow-600 mt-1">不需要</p>
+                <p class="text-xs text-gray-500 mt-1">无降雨</p>
+            </div>
+            <div class="text-center p-4 bg-purple-50 rounded-xl">
+                <i class="fas fa-sun text-purple-500 text-xl mb-2"></i>
+                <p class="text-sm font-medium text-gray-800">紫外线</p>
+                <p class="text-xs text-purple-600 mt-1">中等</p>
+                <p class="text-xs text-gray-500 mt-1">需防护</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航区域 -->
+    <div class="bg-white border-t border-gray-100 px-6 py-2 pb-8">
+        <div class="flex justify-center">
+            <div class="w-32 h-1 bg-gray-300 rounded-full"></div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.parent.postMessage({type: 'back'}, '*');
+        }
+    </script>
+</body>
+</html>

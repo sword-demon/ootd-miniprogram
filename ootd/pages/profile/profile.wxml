@@ -1,0 +1,146 @@
+<view class="page-container">
+  <!-- 头部信息 -->
+  <view class="profile-header">
+    <view class="header-center">
+      <view class="avatar" wx:if="{{false}}">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <text class="user-tagline">时尚达人 · {{city}}</text>
+    </view>
+  </view>
+
+  <scroll-view class="content-scroll" scroll-y>
+    <view class="content-container">
+      <!-- 基本信息 -->
+      <view class="card">
+        <view class="card-header">
+          <text class="card-title">基本信息</text>
+        </view>
+
+        <view class="setting-item" bindtap="openCityModal">
+          <view class="setting-left">
+            <text class="setting-icon">📍</text>
+            <view>
+              <text class="setting-title">城市</text>
+              <text class="setting-subtitle">选择你所在的城市</text>
+            </view>
+          </view>
+          <view class="setting-right">
+            <text class="setting-value">{{city}}</text>
+            <text class="setting-arrow">›</text>
+          </view>
+        </view>
+
+        <view class="divider"></view>
+
+        <view class="setting-item" bindtap="openGenderModal">
+          <view class="setting-left">
+            <text class="setting-icon">{{gender === '女生' ? '👩' : '👨'}}</text>
+            <view>
+              <text class="setting-title">性别</text>
+              <text class="setting-subtitle">用于推荐合适的穿搭风格</text>
+            </view>
+          </view>
+          <view class="setting-right">
+            <text class="setting-value">{{gender}}</text>
+            <text class="setting-arrow">›</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 偏好设置 -->
+      <view class="card">
+        <view class="card-header">
+          <text class="card-title">偏好设置</text>
+        </view>
+
+        <view class="setting-item" bindtap="openFavorites">
+          <view class="setting-left">
+            <text class="setting-icon">❤️</text>
+            <view>
+              <text class="setting-title">我的收藏</text>
+              <text class="setting-subtitle">查看收藏的穿搭</text>
+            </view>
+          </view>
+          <view class="setting-right">
+            <view class="badge">12</view>
+            <text class="setting-arrow">›</text>
+          </view>
+        </view>
+
+        <view class="divider"></view>
+
+        <view class="setting-item" bindtap="onShare">
+          <view class="setting-left">
+            <text class="setting-icon">🔗</text>
+            <view>
+              <text class="setting-title">分享应用</text>
+              <text class="setting-subtitle">推荐给朋友</text>
+            </view>
+          </view>
+          <text class="setting-arrow">›</text>
+        </view>
+
+        <view class="divider"></view>
+
+        <view class="setting-item" bindtap="openAbout">
+          <view class="setting-left">
+            <text class="setting-icon">ℹ️</text>
+            <view>
+              <text class="setting-title">关于我们</text>
+              <text class="setting-subtitle">版本 {{version}}</text>
+            </view>
+          </view>
+          <text class="setting-arrow">›</text>
+        </view>
+      </view>
+
+    </view>
+  </scroll-view>
+
+  <!-- 城市选择弹窗 -->
+  <view class="overlay" wx:if="{{showCityModal}}" bindtap="closeCityModal">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-header">
+        <text class="sheet-title">选择城市</text>
+        <text class="sheet-close" bindtap="closeCityModal">✖️</text>
+      </view>
+      <view class="picker-section">
+        <text class="picker-label">省市区三级联动选择：</text>
+        <picker mode="region" value="{{region}}" bindchange="onRegionChange">
+          <view class="picker-btn">
+            <text class="picker-text">🗺️ {{region[0]}} {{region[1]}} {{region[2]}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <view class="divider" style="margin: 24rpx 0;"></view>
+      <view class="city-list">
+        <text class="list-title">或选择热门城市：</text>
+        <view class="city-option {{city === item ? 'active' : ''}}" wx:for="{{cityOptions}}" wx:key="item" bindtap="selectCity" data-city="{{item}}">
+          <text class="city-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 性别选择弹窗 -->
+  <view class="overlay" wx:if="{{showGenderModal}}" bindtap="closeGenderModal">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-header">
+        <text class="sheet-title">选择性别</text>
+        <text class="sheet-close" bindtap="closeGenderModal">✖️</text>
+      </view>
+      <view class="gender-list">
+        <view class="gender-option {{gender === '女生' ? 'active-f' : ''}}" bindtap="selectGender" data-gender="女生">
+          <text class="gender-icon">👩</text>
+          <text class="gender-text">女生</text>
+        </view>
+        <view class="gender-option {{gender === '男生' ? 'active-m' : ''}}" bindtap="selectGender" data-gender="男生">
+          <text class="gender-icon">👨</text>
+          <text class="gender-text">男生</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

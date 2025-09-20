@@ -1,0 +1,288 @@
+/* weather.wxss */
+.weather-page {
+  min-height: 100vh;
+  background: #f7fafc;
+}
+
+/* 主要天气信息 */
+.weather-hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 60rpx 40rpx 80rpx;
+  text-align: center;
+  position: relative;
+}
+
+.weather-icon {
+  margin-bottom: 40rpx;
+}
+
+.icon-large {
+  font-size: 120rpx;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20rpx);
+  }
+}
+
+.temp-main {
+  font-size: 100rpx;
+  font-weight: 100;
+  margin-bottom: 20rpx;
+  line-height: 1;
+}
+
+.weather-desc {
+  font-size: 40rpx;
+  opacity: 0.9;
+  margin-bottom: 10rpx;
+}
+
+.location {
+  font-size: 28rpx;
+  opacity: 0.75;
+  margin-bottom: 60rpx;
+}
+
+.weather-stats {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-icon {
+  font-size: 32rpx;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  opacity: 0.75;
+  margin-bottom: 8rpx;
+}
+
+.stat-value {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+/* 预报卡片 */
+.forecast-card {
+  background: white;
+  margin: 40rpx 32rpx;
+  border-radius: 32rpx;
+  padding: 48rpx;
+  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.05);
+}
+
+.forecast-card:first-of-type {
+  margin-top: -80rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.card-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 32rpx;
+}
+
+/* 24小时预报 */
+.hourly-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.hourly-list {
+  display: flex;
+  gap: 32rpx;
+}
+
+.hour-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80rpx;
+  text-align: center;
+}
+
+.hour-time {
+  font-size: 24rpx;
+  color: #718096;
+  margin-bottom: 16rpx;
+}
+
+.hour-icon {
+  font-size: 36rpx;
+  margin-bottom: 16rpx;
+}
+
+.hour-temp {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* 7日预报 */
+.weekly-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.day-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #e2e8f0;
+}
+
+.day-item:last-child {
+  border-bottom: none;
+}
+
+.day-info {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  flex: 1;
+}
+
+.day-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2d3748;
+  width: 80rpx;
+}
+
+.day-icon {
+  font-size: 36rpx;
+  width: 50rpx;
+  text-align: center;
+}
+
+.day-condition {
+  font-size: 28rpx;
+  color: #718096;
+}
+
+.temp-range {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.temp-low {
+  font-size: 28rpx;
+  color: #a0aec0;
+  width: 60rpx;
+  text-align: right;
+}
+
+.temp-high {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2d3748;
+  width: 60rpx;
+}
+
+.temp-bar {
+  width: 120rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+}
+
+.temp-hot {
+  background: linear-gradient(90deg, #feb2b2 0%, #fc8181 50%, #e53e3e 100%);
+}
+
+.temp-warm {
+  background: linear-gradient(90deg, #90cdf4 0%, #63b3ed 50%, #3182ce 100%);
+}
+
+.temp-cool {
+  background: linear-gradient(90deg, #bee3f8 0%, #90cdf4 50%, #63b3ed 100%);
+}
+
+/* 生活指数 */
+.life-index-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32rpx;
+}
+
+.index-item {
+  text-align: center;
+  padding: 32rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.index-blue {
+  background: #ebf8ff;
+}
+
+.index-green {
+  background: #f0fff4;
+}
+
+.index-yellow {
+  background: #fffff0;
+}
+
+.index-purple {
+  background: #faf5ff;
+}
+
+.index-icon {
+  font-size: 40rpx;
+  margin-bottom: 16rpx;
+}
+
+.index-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2d3748;
+  margin-bottom: 8rpx;
+}
+
+.index-level {
+  font-size: 24rpx;
+  margin-bottom: 8rpx;
+}
+
+.index-blue .index-level {
+  color: #3182ce;
+}
+
+.index-green .index-level {
+  color: #38a169;
+}
+
+.index-yellow .index-level {
+  color: #d69e2e;
+}
+
+.index-purple .index-level {
+  color: #805ad5;
+}
+
+.index-desc {
+  font-size: 22rpx;
+  color: #718096;
+}

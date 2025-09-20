@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOTD穿搭生成</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .style-card {
+            transition: all 0.3s ease;
+        }
+        .style-card.selected {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .popup-overlay {
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+        .popup-content {
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .swiper-container {
+            overflow: hidden;
+        }
+        .swiper-slide {
+            scroll-snap-align: center;
+        }
+        .slides-container {
+            scroll-snap-type: x mandatory;
+        }
+        .outfit-image {
+            height: 300px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 状态栏 -->
+    <div class="bg-white px-4 py-2 flex justify-between items-center text-sm">
+        <div class="flex items-center space-x-1">
+            <span class="text-black font-medium">9:41</span>
+        </div>
+        <div class="flex items-center space-x-1">
+            <i class="fas fa-signal text-black"></i>
+            <i class="fas fa-wifi text-black"></i>
+            <i class="fas fa-battery-full text-black"></i>
+        </div>
+    </div>
+
+    <!-- 顶部导航 -->
+    <div class="bg-white px-4 py-3 flex items-center shadow-sm">
+        <button onclick="goBack()" class="mr-4">
+            <i class="fas fa-arrow-left text-gray-600 text-lg"></i>
+        </button>
+        <h1 class="text-lg font-semibold text-gray-800">今日穿搭风格</h1>
+    </div>
+
+    <!-- 主内容 -->
+    <div class="px-6 py-6">
+        <!-- 天气信息提示 -->
+        <div class="bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-2xl p-4 mb-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm opacity-90">今日天气</p>
+                    <p class="text-lg font-semibold">22°C 多云转晴</p>
+                </div>
+                <i class="fas fa-cloud-sun text-2xl"></i>
+            </div>
+        </div>
+
+        <!-- 性别选择 -->
+        <div class="mb-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">选择你的性别</h3>
+            <div class="flex space-x-4">
+                <button class="gender-btn flex-1 py-3 px-4 bg-pink-100 text-pink-600 rounded-xl font-medium transition-all" data-gender="female">
+                    <i class="fas fa-venus mr-2"></i>女生
+                </button>
+                <button class="gender-btn flex-1 py-3 px-4 bg-gray-100 text-gray-600 rounded-xl font-medium transition-all" data-gender="male">
+                    <i class="fas fa-mars mr-2"></i>男生
+                </button>
+            </div>
+        </div>
+
+        <!-- 穿搭风格选择 -->
+        <div class="mb-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">选择穿搭风格</h3>
+            
+            <!-- 女生风格 -->
+            <div id="female-styles" class="grid grid-cols-2 gap-3">
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="甜酷风">
+                    <div class="text-center">
+                        <i class="fas fa-heart text-pink-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">甜酷风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="温柔风">
+                    <div class="text-center">
+                        <i class="fas fa-leaf text-green-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">温柔风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="学院风">
+                    <div class="text-center">
+                        <i class="fas fa-graduation-cap text-blue-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">学院风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer selected" data-style="韩系简约风">
+                    <div class="text-center">
+                        <i class="fas fa-star text-yellow-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">韩系简约风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="设计师品牌风">
+                    <div class="text-center">
+                        <i class="fas fa-gem text-purple-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">设计师品牌风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="复古文艺风">
+                    <div class="text-center">
+                        <i class="fas fa-camera-retro text-amber-600 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">复古文艺风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="小香风">
+                    <div class="text-center">
+                        <i class="fas fa-crown text-rose-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">小香风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="森女系">
+                    <div class="text-center">
+                        <i class="fas fa-tree text-green-600 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">森女系</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="运动休闲风">
+                    <div class="text-center">
+                        <i class="fas fa-running text-orange-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">运动休闲风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="Y2K风">
+                    <div class="text-center">
+                        <i class="fas fa-bolt text-cyan-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">Y2K风</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 男生风格 -->
+            <div id="male-styles" class="grid grid-cols-2 gap-3 hidden">
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="运动休闲风">
+                    <div class="text-center">
+                        <i class="fas fa-running text-orange-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">运动休闲风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="商务精英风">
+                    <div class="text-center">
+                        <i class="fas fa-briefcase text-gray-700 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">商务精英风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="日系潮流风">
+                    <div class="text-center">
+                        <i class="fas fa-yin-yang text-red-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">日系潮流风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="韩系简约风">
+                    <div class="text-center">
+                        <i class="fas fa-star text-yellow-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">韩系简约风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="学院风">
+                    <div class="text-center">
+                        <i class="fas fa-graduation-cap text-blue-500 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">学院风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="街头嘻哈风">
+                    <div class="text-center">
+                        <i class="fas fa-music text-purple-600 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">街头嘻哈风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="户外机能风">
+                    <div class="text-center">
+                        <i class="fas fa-mountain text-green-600 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">户外机能风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="复古文艺风">
+                    <div class="text-center">
+                        <i class="fas fa-camera-retro text-amber-600 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">复古文艺风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="极简主义风">
+                    <div class="text-center">
+                        <i class="fas fa-circle text-gray-600 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">极简主义风</p>
+                    </div>
+                </div>
+                <div class="style-card bg-white p-4 rounded-xl shadow-sm border-2 border-transparent cursor-pointer" data-style="工装风">
+                    <div class="text-center">
+                        <i class="fas fa-hard-hat text-yellow-600 text-xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-800">工装风</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 生成按钮 -->
+        <button id="generateBtn" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold py-4 rounded-2xl transition-all hover:from-purple-600 hover:to-pink-600 disabled:opacity-50 disabled:cursor-not-allowed">
+            <i class="fas fa-magic mr-2"></i>生成今日OOTD
+        </button>
+    </div>
+
+    <!-- OOTD生成结果弹窗 -->
+    <div id="ootdPopup" class="popup-overlay fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="popup-content bg-white rounded-t-3xl absolute bottom-0 left-0 right-0 max-h-[80vh] overflow-y-auto">
+            <div class="p-6">
+                <!-- 弹窗头部 -->
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-800">今日OOTD推荐</h3>
+                    <button onclick="closePopup()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- AI建议 -->
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-4 mb-6">
+                    <div class="flex items-start space-x-3">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-500 w-8 h-8 rounded-full flex items-center justify-center">
+                            <i class="fas fa-robot text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">AI穿搭建议</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                今天22°C多云转晴，适合韩系简约风穿搭。建议选择浅色系上衣搭配牛仔裤，外套可选择薄款开衫或轻薄外套。鞋子推荐小白鞋或简约款运动鞋，整体营造清新自然的韩式风格。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 穿搭图片轮播 -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-gray-800 mb-3">穿搭参考</h4>
+                    <div class="swiper-container">
+                        <div class="slides-container flex space-x-4 overflow-x-auto pb-2">
+                            <div class="swiper-slide flex-shrink-0 w-64">
+                                <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&h=600&fit=crop&crop=top" alt="韩系穿搭1" class="outfit-image w-full rounded-xl shadow-md">
+                                <p class="text-center text-sm text-gray-600 mt-2">清新简约Look</p>
+                            </div>
+                            <div class="swiper-slide flex-shrink-0 w-64">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=600&fit=crop&crop=top" alt="韩系穿搭2" class="outfit-image w-full rounded-xl shadow-md">
+                                <p class="text-center text-sm text-gray-600 mt-2">休闲舒适Look</p>
+                            </div>
+                            <div class="swiper-slide flex-shrink-0 w-64">
+                                <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=400&h=600&fit=crop&crop=top" alt="韩系穿搭3" class="outfit-image w-full rounded-xl shadow-md">
+                                <p class="text-center text-sm text-gray-600 mt-2">优雅知性Look</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="flex space-x-3">
+                    <button class="flex-1 bg-gray-100 text-gray-700 font-semibold py-3 rounded-xl transition-all hover:bg-gray-200">
+                        <i class="fas fa-heart mr-2"></i>收藏
+                    </button>
+                    <button class="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold py-3 rounded-xl transition-all hover:from-purple-600 hover:to-pink-600">
+                        <i class="fas fa-share mr-2"></i>分享
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航区域 -->
+    <div class="bg-white border-t border-gray-100 px-6 py-2 pb-8">
+        <div class="flex justify-center">
+            <div class="w-32 h-1 bg-gray-300 rounded-full"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedGender = 'female';
+        let selectedStyle = '韩系简约风';
+
+        // 性别选择
+        document.querySelectorAll('.gender-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedGender = btn.dataset.gender;
+                
+                // 更新性别按钮样式
+                document.querySelectorAll('.gender-btn').forEach(b => {
+                    b.classList.remove('bg-pink-100', 'text-pink-600', 'bg-blue-100', 'text-blue-600');
+                    b.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                
+                if (selectedGender === 'female') {
+                    btn.classList.remove('bg-gray-100', 'text-gray-600');
+                    btn.classList.add('bg-pink-100', 'text-pink-600');
+                    document.getElementById('female-styles').classList.remove('hidden');
+                    document.getElementById('male-styles').classList.add('hidden');
+                } else {
+                    btn.classList.remove('bg-gray-100', 'text-gray-600');
+                    btn.classList.add('bg-blue-100', 'text-blue-600');
+                    document.getElementById('female-styles').classList.add('hidden');
+                    document.getElementById('male-styles').classList.remove('hidden');
+                }
+
+                // 重置风格选择
+                document.querySelectorAll('.style-card').forEach(card => {
+                    card.classList.remove('selected', 'border-purple-500');
+                    card.classList.add('border-transparent');
+                });
+                selectedStyle = '';
+            });
+        });
+
+        // 风格选择
+        document.querySelectorAll('.style-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // 移除所有选中状态
+                document.querySelectorAll('.style-card').forEach(c => {
+                    c.classList.remove('selected', 'border-purple-500');
+                    c.classList.add('border-transparent');
+                });
+                
+                // 添加选中状态
+                card.classList.add('selected', 'border-purple-500');
+                card.classList.remove('border-transparent');
+                
+                selectedStyle = card.dataset.style;
+            });
+        });
+
+        // 生成OOTD
+        document.getElementById('generateBtn').addEventListener('click', () => {
+            if (!selectedStyle) {
+                alert('请先选择穿搭风格');
+                return;
+            }
+            
+            // 显示加载状态
+            const btn = document.getElementById('generateBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>正在生成...';
+            btn.disabled = true;
+            
+            // 模拟AI生成过程
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                document.getElementById('ootdPopup').classList.remove('hidden');
+            }, 2000);
+        });
+
+        function closePopup() {
+            document.getElementById('ootdPopup').classList.add('hidden');
+        }
+
+        function goBack() {
+            window.parent.postMessage({type: 'back'}, '*');
+        }
+
+        // 点击弹窗外部关闭
+        document.getElementById('ootdPopup').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closePopup();
+            }
+        });
+    </script>
+</body>
+</html>

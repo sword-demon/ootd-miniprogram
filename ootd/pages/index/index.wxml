@@ -1,0 +1,99 @@
+<!--index.wxml-->
+<view class="page-container">
+  <!-- 标题栏 -->
+  <view class="header">
+    <text class="title">今日搭配</text>
+    <text class="subtitle">天气·穿搭·风格</text>
+  </view>
+
+  <!-- OOTD内容 -->
+  <scroll-view class="content-scroll" scroll-y>
+    <view class="content-container">
+      <!-- 今日天气卡片 -->
+      <view class="weather-card" bindtap="openWeatherDetail">
+        <skeleton type="weather" wx:if="{{isLoadingWeather}}"></skeleton>
+        <view class="card-content" wx:else>
+          <view class="weather-info">
+            <text class="card-title">今日天气</text>
+            <view class="temperature-section">
+              <text class="temperature">{{weatherData.temperature}}°C</text>
+              <view class="weather-details">
+                <text class="weather-desc">{{weatherData.description}}</text>
+                <text class="location">{{weatherData.location}}</text>
+              </view>
+            </view>
+            <view class="weather-stats">
+              <view class="stat-item">
+                <text class="stat-icon">👁️</text>
+                <text class="stat-text">{{weatherData.visibility}}</text>
+              </view>
+              <view class="stat-item">
+                <text class="stat-icon">💧</text>
+                <text class="stat-text">{{weatherData.humidity}}</text>
+              </view>
+              <view class="stat-item">
+                <text class="stat-icon">💨</text>
+                <text class="stat-text">{{weatherData.windSpeed}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="weather-icon">
+            <text class="icon">⛅</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 7日天气预报卡片 -->
+      <view class="forecast-card" bindtap="openWeatherDetail">
+        <skeleton type="forecast" wx:if="{{isLoadingWeather}}"></skeleton>
+        <view wx:else>
+          <text class="card-title">未来7天</text>
+          <view class="forecast-list">
+            <view class="forecast-item" wx:for="{{forecastData}}" wx:key="index">
+              <text class="forecast-day">{{item.day}}</text>
+              <view class="forecast-weather">
+                <text class="forecast-icon">{{item.icon}}</text>
+                <text class="forecast-temp">{{item.temp}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="forecast-hint">
+            <text class="hint-text">点击查看详情</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 今日穿搭风格卡片 -->
+      <view class="ootd-card" bindtap="openOOTDStyle">
+        <view class="card-header">
+          <view class="header-info">
+            <text class="card-title">今日穿搭风格</text>
+            <text class="card-subtitle">选择你的风格偏好</text>
+          </view>
+          <text class="header-icon">👕</text>
+        </view>
+        
+        <view class="style-selection">
+          <text class="selection-label">当前选择：</text>
+          <text class="selection-value">{{currentStyle}}</text>
+        </view>
+
+        <button class="generate-btn" bindtap="goToOOTDPage">
+          <text class="btn-text">🎯 去生成专属OOTD</text>
+        </button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- OOTD生成弹窗 -->
+  <ootd-popup
+    visible="{{showOOTDPopup}}"
+    city="{{userInfo.city}}"
+    gender="{{userInfo.gender === '女生' ? '女' : '男'}}"
+    personal-trait="{{userInfo.description}}"
+    selected-style="{{currentStyle}}"
+    weather="{{getTodayWeatherForOOTD()}}"
+    bind:close="onCloseOOTDPopup"
+    bind:viewDetail="onViewOOTDDetail"
+  ></ootd-popup>
+</view>

@@ -1,0 +1,24 @@
+<view class="skeleton-container" wx:if="{{type === 'weather'}}">
+  <view class="skeleton-weather-card">
+    <view class="skeleton-row">
+      <view class="skeleton-circle"></view>
+      <view class="skeleton-text skeleton-text-lg"></view>
+    </view>
+    <view class="skeleton-text skeleton-text-md"></view>
+    <view class="skeleton-text skeleton-text-sm"></view>
+    <view class="skeleton-row">
+      <view class="skeleton-text skeleton-text-xs"></view>
+      <view class="skeleton-text skeleton-text-xs"></view>
+    </view>
+  </view>
+</view>
+
+<view class="skeleton-container" wx:if="{{type === 'forecast'}}">
+  <view class="skeleton-forecast-card">
+    <view class="skeleton-forecast-item" wx:for="{{[1,2,3]}}" wx:key="index">
+      <view class="skeleton-text skeleton-text-xs"></view>
+      <view class="skeleton-circle skeleton-circle-sm"></view>
+      <view class="skeleton-text skeleton-text-xs"></view>
+    </view>
+  </view>
+</view>

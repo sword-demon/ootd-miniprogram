@@ -1,0 +1,111 @@
+<view class="onboard-page">
+  <!-- 步骤指示器 -->
+  <view class="step-indicators">
+    <view class="indicator {{currentStep >= 1 ? 'active' : ''}}"></view>
+    <view class="indicator {{currentStep >= 2 ? 'active' : ''}}"></view>
+    <view class="indicator {{currentStep >= 3 ? 'active' : ''}}"></view>
+    <view class="indicator {{currentStep >= 4 ? 'active' : ''}}"></view>
+  </view>
+
+  <!-- 内容区域 -->
+  <scroll-view class="content" scroll-y>
+    <!-- 步骤1 欢迎 -->
+    <view wx:if="{{currentStep === 1}}" class="step-card">
+      <view class="welcome-card">
+        <view class="welcome-icon">⛅️</view>
+        <text class="welcome-title">欢迎使用</text>
+        <text class="welcome-subtitle">OOTD天气穿搭助手</text>
+        <view class="features">
+          <view class="feature"><text class="check">✅</text><text>智能天气预报</text></view>
+          <view class="feature"><text class="check">✅</text><text>个性化穿搭建议</text></view>
+          <view class="feature"><text class="check">✅</text><text>AI风格推荐</text></view>
+        </view>
+        <text class="welcome-tip">先完善一些信息，获取更贴心的建议</text>
+      </view>
+    </view>
+
+    <!-- 步骤2 城市选择 -->
+    <view wx:if="{{currentStep === 2}}" class="step-card">
+      <view class="card">
+        <view class="card-title">选择你的城市</view>
+        <view class="card-sub">用于提供准确的天气信息</view>
+
+        <view wx:if="{{city}}" class="located-text">已选择：{{city}}</view>
+
+        <view class="city-grid">
+          <view class="city-item {{city === item ? 'active' : ''}}" wx:for="{{cityOptions}}" wx:key="item" data-city="{{item}}" bindtap="selectCity">
+            <view class="city-emoji">🏙️</view>
+            <text class="city-text">{{item}}</text>
+          </view>
+        </view>
+
+        <view class="city-prompt">
+          <text class="prompt-text">暂时没有看到你的城市？</text>
+          <view class="region-actions">
+            <picker mode="region" value="{{region}}" bindchange="onRegionChange">
+              <view class="region-btn-manual">🗺️ 手动选择城市</view>
+            </picker>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤3 性别选择 -->
+    <view wx:if="{{currentStep === 3}}" class="step-card">
+      <view class="card">
+        <view class="card-title">选择性别</view>
+        <view class="card-sub">用于推荐合适的穿搭风格</view>
+        <view class="gender-list">
+          <view class="gender-option {{gender === '女生' ? 'active-f' : ''}}" data-gender="女生" bindtap="selectGender">
+            <text class="gender-icon">👩</text>
+            <view class="gender-texts">
+              <text class="gender-title">女生</text>
+              <text class="gender-sub">推荐甜酷/温柔/韩系简约等</text>
+            </view>
+          </view>
+          <view class="gender-option {{gender === '男生' ? 'active-m' : ''}}" data-gender="男生" bindtap="selectGender">
+            <text class="gender-icon">👨</text>
+            <view class="gender-texts">
+              <text class="gender-title">男生</text>
+              <text class="gender-sub">推荐运动/商务/日系潮流等</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤4 个性描述 -->
+    <view wx:if="{{currentStep === 4}}" class="step-card">
+      <view class="card">
+        <view class="card-title">个人描述</view>
+        <view class="card-sub">告诉我们你的穿搭喜好</view>
+        <textarea class="desc-textarea" value="{{description}}" bindinput="onDescInput" placeholder="例如：喜欢简约时尚风格，追求舒适与美观..."></textarea>
+
+        <view class="tags-section">
+          <view class="tags-title">快速选择风格标签：</view>
+          <view class="tags">
+            <view class="tag {{item.selected ? 'selected' : ''}}" wx:for="{{styleTags}}" wx:key="name" data-index="{{index}}" bindtap="toggleTag">
+              <text>{{item.name}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-actions">
+    <button class="btn secondary {{currentStep === 1 ? 'hidden' : ''}}" bindtap="prevStep">上一步</button>
+    <button class="btn primary" bindtap="nextStep" disabled="{{!canProceed}}">{{nextText}}</button>
+  </view>
+
+  <!-- 完成动画覆盖层 -->
+  <view wx:if="{{showFinish}}" class="finish-overlay">
+    <view class="finish-card">
+      <text class="finish-icon">✅</text>
+      <text class="finish-title">设置完成！</text>
+      <text class="finish-sub">正在为你准备个性化体验...</text>
+      <view class="spinner"></view>
+    </view>
+  </view>
+</view>

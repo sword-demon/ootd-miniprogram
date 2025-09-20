@@ -1,0 +1,92 @@
+<!--ootd-style.wxml-->
+<view class="ootd-page">
+  <!-- 主内容 -->
+  <view class="content">
+    <!-- 天气信息提示 -->
+    <view class="weather-card">
+      <view class="weather-info">
+        <view>
+          <text class="weather-label">今日天气</text>
+          <text class="weather-temp">{{weatherData.temperature}}°C {{weatherData.description}}</text>
+        </view>
+        <text class="weather-icon">⛅</text>
+      </view>
+    </view>
+
+    <!-- 性别选择 -->
+    <view class="section">
+      <text class="section-title">选择你的性别</text>
+      <view class="gender-buttons">
+        <button
+          class="gender-btn {{selectedGender === 'female' ? 'gender-btn-female-active' : 'gender-btn-inactive'}}"
+          data-gender="female"
+          bindtap="onGenderSelect"
+        >
+          <text class="gender-icon">♀</text>
+          <text>女生</text>
+        </button>
+        <button
+          class="gender-btn {{selectedGender === 'male' ? 'gender-btn-male-active' : 'gender-btn-inactive'}}"
+          data-gender="male"
+          bindtap="onGenderSelect"
+        >
+          <text class="gender-icon">♂</text>
+          <text>男生</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 穿搭风格选择 -->
+    <view class="section">
+      <text class="section-title">选择穿搭风格</text>
+
+      <!-- 女生风格 -->
+      <view class="styles-grid" wx:if="{{selectedGender === 'female'}}">
+        <view
+          class="style-card {{selectedStyle === item.style ? 'style-card-selected' : ''}}"
+          wx:for="{{femaleStyles}}"
+          wx:key="style"
+          data-style="{{item.style}}"
+          bindtap="onStyleSelect"
+        >
+          <text class="style-icon">{{item.icon}}</text>
+          <text class="style-name">{{item.style}}</text>
+        </view>
+      </view>
+
+      <!-- 男生风格 -->
+      <view class="styles-grid" wx:else>
+        <view
+          class="style-card {{selectedStyle === item.style ? 'style-card-selected' : ''}}"
+          wx:for="{{maleStyles}}"
+          wx:key="style"
+          data-style="{{item.style}}"
+          bindtap="onStyleSelect"
+        >
+          <text class="style-icon">{{item.icon}}</text>
+          <text class="style-name">{{item.style}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 生成按钮 -->
+    <view class="generate-section">
+      <button class="generate-btn" bindtap="onGenerateOOTD">
+        <text class="generate-icon">✨</text>
+        <text>生成今日OOTD</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- OOTD生成弹窗 -->
+  <ootd-popup
+    visible="{{showOOTDPopup}}"
+    city="{{userInfo.city}}"
+    gender="{{selectedGender === 'female' ? '女' : '男'}}"
+    personal-trait="{{userInfo.description}}"
+    selected-style="{{selectedStyle}}"
+    weather="{{todayWeatherForOOTD}}"
+    bind:close="onCloseOOTDPopup"
+    bind:viewDetail="onViewOOTDDetail"
+  ></ootd-popup>
+</view>

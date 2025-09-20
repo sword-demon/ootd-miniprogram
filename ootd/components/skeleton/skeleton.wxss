@@ -1,0 +1,100 @@
+/* 骨架图样式 */
+.skeleton-container {
+  width: 100%;
+}
+
+/* 天气卡片骨架图 */
+.skeleton-weather-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-row:last-child {
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+
+/* 预报卡片骨架图 */
+.skeleton-forecast-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+}
+
+.skeleton-forecast-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+/* 基础骨架元素 */
+.skeleton-circle {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  margin-right: 20rpx;
+}
+
+.skeleton-circle-sm {
+  width: 40rpx;
+  height: 40rpx;
+  margin: 0;
+}
+
+.skeleton-text {
+  height: 30rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-text:last-child {
+  margin-bottom: 0;
+}
+
+.skeleton-text-lg {
+  width: 200rpx;
+  height: 40rpx;
+}
+
+.skeleton-text-md {
+  width: 160rpx;
+  height: 32rpx;
+}
+
+.skeleton-text-sm {
+  width: 120rpx;
+  height: 28rpx;
+}
+
+.skeleton-text-xs {
+  width: 80rpx;
+  height: 24rpx;
+}
+
+/* 骨架图加载动画 */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

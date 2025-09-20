@@ -1,0 +1,110 @@
+<!--ootd-popup.wxml-->
+<view class="popup-overlay" wx:if="{{visible}}" bindtap="onClose" catchtouchmove="onTouchMove">
+  <view class="popup-container" catchtap="">
+    <!-- 弹窗头部 -->
+    <view class="popup-header">
+      <text class="popup-title">OOTD生成中...</text>
+      <text class="close-btn" bindtap="onClose">✕</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="popup-content" wx:if="{{isLoading}}">
+      <view class="ootd-skeleton">
+        <view class="skeleton-item">
+          <view class="skeleton-text skeleton-text-lg"></view>
+          <view class="skeleton-text skeleton-text-md"></view>
+          <view class="skeleton-text skeleton-text-sm"></view>
+        </view>
+
+        <view class="skeleton-images">
+          <view class="skeleton-image" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+        </view>
+
+        <view class="skeleton-advice">
+          <view class="skeleton-text skeleton-text-full"></view>
+          <view class="skeleton-text skeleton-text-full"></view>
+          <view class="skeleton-text skeleton-text-md"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 错误状态 -->
+    <view class="popup-content error-content" wx:elif="{{error}}">
+      <view class="error-icon">😢</view>
+      <text class="error-message">{{error}}</text>
+      <button class="retry-btn" bindtap="onRegenerate">重新生成</button>
+    </view>
+
+    <!-- 成功状态 -->
+    <view class="popup-content success-content" wx:else>
+      <view class="ootd-result" wx:if="{{ootdResult}}">
+        <!-- 搭配建议 -->
+        <view class="advice-section">
+          <text class="advice-title">搭配建议</text>
+          <text class="advice-text">{{ootdResult.advice}}</text>
+        </view>
+
+        <!-- 搭配图片 -->
+        <view class="images-section" wx:if="{{ootdResult.files && ootdResult.files.length > 0}}">
+          <text class="section-title">搭配参考</text>
+          <scroll-view class="images-scroll" scroll-x catchtap="">
+            <view class="images-list" catchtap="">
+              <image
+                class="ootd-image"
+                src="{{item.data}}"
+                mode="aspectFill"
+                wx:for="{{ootdResult.files}}"
+                wx:key="data"
+                wx:if="{{item.msg === 'success'}}"
+                data-index="{{index}}"
+                catchtap="onImageTap"
+              ></image>
+            </view>
+          </scroll-view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="action-buttons">
+          <button class="action-btn secondary" bindtap="onRegenerate">重新生成</button>
+          <button class="action-btn primary" bindtap="onViewDetail">查看详情</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图片轮播模态框 -->
+  <view class="image-carousel-modal" wx:if="{{showImageCarousel}}" catchtap="onCloseImageCarousel" catchtouchmove="onTouchMove">
+    <view class="carousel-container" catchtap="">
+      <!-- 关闭按钮 -->
+      <view class="carousel-close-btn" catchtap="onCloseImageCarousel">
+        <text class="close-icon">✕</text>
+      </view>
+
+      <!-- 轮播图 -->
+      <swiper
+        class="image-swiper"
+        current="{{currentImageIndex}}"
+        indicator-dots="{{imageUrls.length > 1}}"
+        indicator-color="rgba(255,255,255,0.5)"
+        indicator-active-color="#ffffff"
+        circular="{{imageUrls.length > 1}}"
+        bindchange="onSwiperChange"
+        catchtap=""
+      >
+        <swiper-item wx:for="{{imageUrls}}" wx:key="*this">
+          <image
+            class="carousel-image"
+            src="{{item}}"
+            mode="aspectFit"
+            catchtap=""
+          ></image>
+        </swiper-item>
+      </swiper>
+
+      <!-- 图片计数器 -->
+      <view class="image-counter" wx:if="{{imageUrls.length > 1}}" catchtap="">
+        <text>{{currentImageIndex + 1}} / {{imageUrls.length}}</text>
+      </view>
+    </view>
+  </view>
+</view>

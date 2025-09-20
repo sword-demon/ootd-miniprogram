@@ -1,0 +1,81 @@
+<!--weather.wxml-->
+<view class="weather-page">
+  <!-- 主要天气信息 -->
+  <view class="weather-hero">
+    <view class="weather-icon">
+      <text class="icon-large">{{currentWeather.icon}}</text>
+    </view>
+    <view class="temp-main">{{currentWeather.temperature}}°C</view>
+    <view class="weather-desc">{{currentWeather.description}}</view>
+    <view class="location">{{currentWeather.location}}</view>
+
+    <view class="weather-stats">
+      <view class="stat-item">
+        <text class="stat-icon">🌡️</text>
+        <text class="stat-label">体感温度</text>
+        <text class="stat-value">{{currentWeather.feelsLike}}°C</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-icon">👁️</text>
+        <text class="stat-label">能见度</text>
+        <text class="stat-value">{{currentWeather.visibility}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-icon">💧</text>
+        <text class="stat-label">湿度</text>
+        <text class="stat-value">{{currentWeather.humidity}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-icon">💨</text>
+        <text class="stat-label">风速</text>
+        <text class="stat-value">{{currentWeather.windSpeed}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 24小时预报 -->
+  <view class="forecast-card">
+    <view class="card-title">24小时预报</view>
+    <scroll-view class="hourly-scroll" scroll-x>
+      <view class="hourly-list">
+        <view class="hour-item" wx:for="{{hourlyForecast}}" wx:key="time">
+          <text class="hour-time">{{item.time}}</text>
+          <text class="hour-icon">{{item.icon}}</text>
+          <text class="hour-temp">{{item.temp}}°</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 7日预报 -->
+  <view class="forecast-card">
+    <view class="card-title">7日预报</view>
+    <view class="weekly-list">
+      <view class="day-item" wx:for="{{weeklyForecast}}" wx:key="day">
+        <view class="day-info">
+          <text class="day-name">{{item.day}}</text>
+          <text class="day-icon">{{item.icon}}</text>
+          <text class="day-condition">{{item.condition}}</text>
+        </view>
+        <view class="temp-range">
+          <text class="temp-low">{{item.tempLow}}°</text>
+          <view class="temp-bar {{getTempBarColor(item.tempHigh, item.tempLow)}}"></view>
+          <text class="temp-high">{{item.tempHigh}}°</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生活指数 -->
+  <view class="forecast-card">
+    <view class="card-title">生活指数</view>
+    <view class="life-index-grid">
+      <view class="index-item index-{{item.color}}" wx:for="{{lifeIndex}}" wx:key="name">
+        <text class="index-icon">{{item.icon}}</text>
+        <text class="index-name">{{item.name}}</text>
+        <text class="index-level">{{item.level}}</text>
+        <text class="index-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+</view>
